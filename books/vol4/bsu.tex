@@ -1,0 +1,394 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{enumitem}
+\usepackage{booktabs}
+
+\include{journal}
+
+\begin{document}
+
+\title{Issue XLIX: Classifying Spaces $\mathrm{BSU}(2)$, $\mathrm{BSU}(n)$, $\mathrm{BSO}(n)$ and the Octonionic Hopf Fibration}
+\author{Maksym Sokhatskyi $^1$}
+\date{ $^1$ National Technical University of Ukraine \\
+       \small Igor Sikorsky Kyiv Polytechnical Institute \\
+       \today }
+
+\maketitle
+
+\begin{abstract}
+We present a synthetic and constructive treatment of the classifying spaces
+$\mathrm{BO}(1) \simeq \mathbb{R}P^\infty$,
+$\mathrm{BSO}(2) \simeq \mathrm{BU}(1) \simeq K(\mathbb{Z}, 2)$,
+$\mathrm{BSU}(2) \simeq \mathbb{H}P^\infty$,
+and the stabilizing towers $\mathrm{BSU}(n)$ and $\mathrm{BSO}(n)$ in Cubical
+Homotopy Type Theory, together with the construction of the octonionic Hopf fibration
+$S^7 \hookrightarrow S^{15} \twoheadrightarrow S^8$ and the Cayley projective plane
+$\mathbb{O}P^2$, formalized axiom-free in the Anders Proof Assistant
+(\texttt{library/mathematics/homotopy/bsu.anders}).
+We include a faithful, mathematically explicit discussion of the
+\emph{$A_\infty$-coherence obstruction}: why delooping the untruncated $3$-sphere
+$S^3 \simeq \mathrm{SU}(2)$ in pure single-level Book HoTT requires an infinite tower
+of Stasheff associahedra, how Anders's \emph{Modal HTS (Two-Level Type Theory)}
+architecture—equipped with both a strict identity type \texttt{Id} in \texttt{V}
+(satisfying \texttt{UIP}) and a fibrant homotopy \texttt{Path} type in
+\texttt{U}—overcomes the semi-simplicial expressibility barrier, how finite
+quaternionic skeleta such as $\mathbb{H}P^2 = \mathrm{Cofib}(S^7 \to S^4)$ are
+constructed unconditionally, and why the Cayley--Dickson ladder terminates at the
+non-associative $7$-sphere $S^7$ and $\mathbb{O}P^2$.
+\end{abstract}
+
+\ifincludeTOC
+\tableofcontents
+\fi
+
+\newpage
+\section{The Hopf--Cayley--Dickson Hierarchy and Classifying Spaces}
+
+In homotopy theory, the four classical normed division algebras
+$\mathbb{R}, \mathbb{C}, \mathbb{H}, \mathbb{O}$ induce four sphere fibrations
+(the real, complex, quaternionic, and octonionic Hopf fibrations)
+corresponding to the four parallelizable spheres $S^0, S^1, S^3, S^7$:
+
+\begin{table}[h]
+\centering
+\caption{Normed Division Algebras, Parallelizable Spheres, Hopf Fibrations, and Deloopings}
+\begin{tabular}{l|c|c|c|c|c}
+\toprule
+Algebra & Unit Sphere & Algebraic Law & Hopf Fibration & Projective Plane & Classifying Space \\
+\midrule
+$\mathbb{R}$ & $S^0 \simeq \mathbb{Z}/2\mathbb{Z}$ & Comm.\ Group & $S^0 \hookrightarrow S^1 \twoheadrightarrow S^1$ & $\mathbb{R}P^2$ & $\mathrm{BO}(1) = \mathbb{R}P^\infty$ \\
+$\mathbb{C}$ & $S^1 \simeq \mathrm{U}(1) \simeq \mathrm{SO}(2)$ & Abelian Group & $S^1 \hookrightarrow S^3 \twoheadrightarrow S^2$ & $\mathbb{C}P^2$ & $\mathrm{BU}(1) = \mathrm{BSO}(2) = K(\mathbb{Z}, 2)$ \\
+$\mathbb{H}$ & $S^3 \simeq \mathrm{SU}(2)$ & $A_\infty$-Group & $S^3 \hookrightarrow S^7 \twoheadrightarrow S^4$ & $\mathbb{H}P^2$ & $\mathrm{BSU}(2) = \mathbb{H}P^\infty$ \\
+$\mathbb{O}$ & $S^7$ & Moufang Loop & $S^7 \hookrightarrow S^{15} \twoheadrightarrow S^8$ & $\mathbb{O}P^2$ & \emph{Does not exist} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Low-Dimensional Classifying Spaces and $\mathbb{H}P^2$}
+
+For $0$- and $1$-truncated spheres, the classifying spaces are constructed
+unconditionally in Homotopy Type Theory without infinite coherence towers:
+
+\begin{definition}[Concrete Low-Dimensional Classifying Spaces]
+In Anders (\texttt{library/mathematics/homotopy/bsu.anders}), building on
+\texttt{RPn.anders}, \texttt{KGn.anders}, and \texttt{hopf.anders}:
+\begin{enumerate}
+    \item $\mathrm{BO}(1) :\equiv \mathbb{R}P^\infty :\equiv \Sigma (X : \mathcal{U}),\, \| \mathbf{2} \simeq X \|_{-1}$, whose loop space at $\mathbf{2}$ is $S^0 \simeq \mathbb{Z}/2\mathbb{Z}$.
+    \item $\mathrm{BSO}(2) :\equiv \mathrm{BU}(1) :\equiv K(\mathbb{Z}, 2)$, whose loop space at the basepoint is $S^1 \simeq \mathrm{U}(1) \simeq \mathrm{SO}(2)$.
+    \item $\mathbb{H}P^1 :\equiv S^4$, and the \emph{quaternionic projective plane} $\mathbb{H}P^2$ is the homotopy cofiber of the quaternionic Hopf fibration $h_{\mathbb{H}} : S^7 \to S^4$:
+    \[
+      \mathbb{H}P^2 :\equiv \mathrm{pushout}(S^4, \mathbf{1}, S^7, h_{\mathbb{H}}, \lambda \_.\,\star).
+    \]
+\end{enumerate}
+\end{definition}
+
+Note that $\mathbb{H}P^2$ is already the $8$-skeleton of $\mathrm{BSU}(2) \simeq \mathbb{H}P^\infty$, constructed completely axiom-free from the Buchholtz--Rijke quaternionic Hopf map formalized in \texttt{hopf.anders}.
+
+\section{Delooping $\mathrm{BSU}(2)$, Associativity of $S^3$, and the Towers $\mathrm{BSU}(n), \mathrm{BSO}(n)$}
+
+\begin{definition}[Delooping / Classifying Space]
+A \emph{delooping} of a pointed type $(G, g_0)$ is a pointed, $0$-connected type
+$(BG, \pt_{BG})$ equipped with an equivalence
+\[
+  e : \Omega(BG, \pt_{BG}) \simeq G.
+\]
+In particular, a delooping of $S^3 \simeq \mathrm{SU}(2)$ is a type
+$\mathrm{BSU}(2)$ with a basepoint $\pt : \mathrm{BSU}(2)$, connectedness
+$\mathrm{isContr}(\|\mathrm{BSU}(2)\|_0)$, and an equivalence
+$e : (\pt =_{\mathrm{BSU}(2)} \pt) \simeq S^3$.
+\end{definition}
+
+\begin{theorem}[Delooping Implies Homotopy Associativity on $S^3$]
+\label{thm:bsu2-assoc}
+Given any delooping $(B, \pt, e)$ of $S^3$, the transported loop multiplication
+\[
+  x \cdot_B y :\equiv e\bigl(e^{-1}(x) \cdot e^{-1}(y)\bigr)
+\]
+is homotopy-associative: for all $x, y, z : S^3$,
+\[
+  (x \cdot_B y) \cdot_B z =_{S^3} x \cdot_B (y \cdot_B z).
+\]
+\end{theorem}
+
+\begin{proof}
+Unfolding $x \cdot_B y$, we rewrite $e^{-1}(e(p)) = p$ via the section witness
+of $e$, apply path-concatenation associativity
+\texttt{comp-Path-assoc} in $\Omega(B, \pt)$ to the three loops
+$e^{-1}(x), e^{-1}(y), e^{-1}(z)$, and transport back across $e$.
+In Anders this is mechanized directly as \texttt{bsu2MulAssoc} in
+\texttt{bsu.anders}.
+\end{proof}
+
+\begin{definition}[Classifying Towers $\mathrm{BSU}(n)$ and $\mathrm{BSO}(n)$]
+The higher classifying spaces are organized into stabilization towers
+characterized by their canonical sphere fibrations:
+\begin{enumerate}
+    \item \textbf{Special Unitary Tower $\mathrm{BSU}(n)$} (\texttt{BSUTowerData}):
+    a sequence of pointed spaces $\{\mathrm{BSU}(n)\}_{n \in \mathbb{N}}$ with
+    $\mathrm{BSU}(1) \simeq \mathbf{1}$, $\Omega\,\mathrm{BSU}(2) \simeq S^3$,
+    and maps $\iota_n : \mathrm{BSU}(n) \to \mathrm{BSU}(n+1)$ whose homotopy fibers satisfy
+    \[
+      \mathrm{hofib}(\iota_n) \simeq S^{2n+1}.
+    \]
+    \item \textbf{Special Orthogonal Tower $\mathrm{BSO}(n)$} (\texttt{BSOTowerData}):
+    a sequence of pointed spaces $\{\mathrm{BSO}(n)\}_{n \in \mathbb{N}}$ with
+    $\mathrm{BSO}(1) \simeq \mathbf{1}$, $\mathrm{BSO}(2) \simeq K(\mathbb{Z}, 2)$,
+    and maps $\iota_n : \mathrm{BSO}(n) \to \mathrm{BSO}(n+1)$ whose homotopy fibers satisfy
+    \[
+      \mathrm{hofib}(\iota_n) \simeq S^n.
+    \]
+\end{enumerate}
+\end{definition}
+
+\section{A Faithful Note on the $A_\infty$-Coherence Obstruction}
+\label{sec:a-infty}
+
+It is essential to be completely faithful about what is proved unconditionally in
+pure Homotopy Type Theory and what remains an open foundational problem.
+
+\begin{remark}[Why $\mathrm{BSU}(2)$ Requires Infinite $A_\infty$-Coherence]
+For a $0$-truncated group $G$ (a set), its delooping $BG = K(G, 1)$ is a $1$-type:
+all paths between paths are mere propositions, so the Mac Lane pentagon and all
+higher Stasheff associahedra $K_m$ ($m \geq 4$) hold automatically by truncation.
+For a $1$-truncated group such as $S^1$, $BS^1 = K(\mathbb{Z}, 2)$ is a $2$-type:
+the associativity coherence terminates at finite dimension.
+
+By contrast, $S^3$ is \textbf{not $n$-truncated for any finite $n$} (its higher
+homotopy groups $\pi_k(S^3)$ are non-trivial for infinitely many $k$, e.g.\
+$\pi_4(S^3) \simeq \mathbb{Z}/2$, $\pi_5(S^3) \simeq \mathbb{Z}/2$,
+$\pi_6(S^3) \simeq \mathbb{Z}/12$). Consequently, constructing a closed term of
+type $\mathrm{BSU}(2)$ in pure Book HoTT---without external axioms, strict
+equalities, or a two-level type theory---is equivalent to equipping $S^3$ with a
+full \emph{$A_\infty$-space} (homotopy-coherent monoid) structure:
+\begin{itemize}
+    \item Level $2$: binary multiplication $\mu_2 : S^3 \times S^3 \to S^3$ (an H-space, constructed in \texttt{hopf.anders} via Cayley--Dickson doubling).
+    \item Level $3$: associativity homotopy $\mu_3 : (xy)z = x(yz)$ (the $1$-dimensional Stasheff associahedron $K_3 = I$).
+    \item Level $4$: Mac Lane pentagon filler $\mu_4$ (the $2$-dimensional associahedron $K_4$).
+    \item Level $m \geq 5$: an infinite tower of higher coherences indexed by the Stasheff polytopes $K_m$ (or equivalently, a Segal semi-simplicial type $X_\bullet : \Delta_+^{\mathrm{op}} \to \mathcal{U}$ with $X_0 \simeq \mathbf{1}$ and $X_1 \simeq S^3$).
+\end{itemize}
+Because defining general $\mathcal{U}$-small semi-simplicial types in pure
+single-level intensional Martin-L\"of / Cubical Type Theory (with only a single
+fibrant identity type) is itself a famous open problem (Voevodsky's coherence
+problem), constructing a closed inhabitant of $\mathrm{BSU}(2)$ in pure Book HoTT
+remains open.
+
+\textbf{Anders as a Modal HTS (Two-Level Type Theory).}
+Crucially, Anders is \emph{not} restricted to single-level Book HoTT: it is a
+\emph{Modal Homotopy Type System (HTS / 2LTT)} equipped with \textbf{two distinct
+identity types}:
+\begin{enumerate}
+    \item a \textbf{strict (exo) identity type} \texttt{Id} living in the pretype
+    universe \texttt{V} and satisfying \texttt{UIP} (with \texttt{Id-ref} and
+    \texttt{J\textsuperscript{s}} in \texttt{path.anders});
+    \item a \textbf{fibrant homotopy path type} \texttt{Path} / \texttt{PathP}
+    living in the fibrant universe \texttt{U} and satisfying univalence and HIT
+    computation rules.
+\end{enumerate}
+Because of these two identities, Anders directly internalizes \emph{strict
+semi-simplicial types} in \texttt{V} (stating the simplicial identities
+$d_i \circ d_j =_{\mathrm{Id}} d_{j-1} \circ d_i$ strictly via \texttt{Id} with
+\texttt{UIP}, avoiding any infinite coherence tower) while expressing the Segal
+condition $X_n \simeq X_1 \times_{X_0} \cdots \times_{X_0} X_1$ and geometric
+realization using fibrant \texttt{Path} and \texttt{equiv} in \texttt{U}
+(cf.\ \texttt{kraus.anders} and \texttt{simplicial.anders}).
+Thus the \emph{expressibility barrier} for semi-simplicial types and $A_\infty$-Segal
+spaces disappears in Anders's Modal HTS; what remains to obtain a closed term of
+$\mathrm{BSU}(2)$ is the concrete geometric construction of a Reedy-fibrant Segal
+semi-simplicial type with $X_0 \simeq \mathbf{1}$ and $X_1 \simeq S^3$ (or
+equivalently, lifting the quaternionic multiplication on $S^3$ to all simplices).
+At finite stages, $\mathbb{H}P^1 = S^4$ and $\mathbb{H}P^2$ require only the
+H-space structure on $S^3$, while $\mathbb{H}P^3$ requires $\mu_3$ and
+$\mathbb{H}P^n$ requires an $A_n$-structure.
+\end{remark}
+
+\begin{remark}[Why the Cayley--Dickson Ladder Stops at $S^7$ and $\mathbb{O}P^2$]
+Unlike $S^3$, the $7$-sphere $S^7$ is \textbf{not homotopy-associative}: by a classic
+theorem of James and Adams, $S^7$ admits no $A_3$-structure (no homotopy-associative
+multiplication), and hence \textbf{no delooping $BS^7$ exists even in classical
+algebraic topology}. Nevertheless, $S^7$ \emph{is} an H-space (an $A_2$-space),
+which is precisely enough to run the Hopf construction once to obtain the octonionic
+Hopf fibration $S^7 \hookrightarrow S^{15} \twoheadrightarrow S^8$ and the Cayley
+projective plane $\mathbb{O}P^2 = \mathrm{Cofib}(S^{15} \to S^8)$---and no further
+($\mathbb{O}P^3$ does not exist).
+\end{remark}
+
+\section{Expressing $A_\infty$-Groups and Faithful $\mathrm{BSU}(2)$ in Anders Modal HTS}
+\label{sec:a-infty-anders}
+
+Using Anders's two identity types (\texttt{Id} in \texttt{V} with definitional
+\texttt{UIP}, and fibrant \texttt{Path} / \texttt{isEquiv} in \texttt{U}), we
+directly internalize strict semi-simplicial types, Segal $A_\infty$-monoids,
+$A_\infty$-groups, and their fat geometric realizations in
+\texttt{library/mathematics/homotopy/bsu.anders}.
+
+\begin{definition}[Strict Semi-Simplicial Type and Segal $A_\infty$-Group in Modal HTS]
+A \emph{strict semi-simplicial type} \texttt{StrictSemiSimplicialType : V\textsubscript{1}}
+consists of a sequence of fibrant types $X : \mathbb{N} \to \mathcal{U}$ and face
+maps $d_i : X_{n+1} \to X_n$ satisfying the simplicial identities
+$d_i \circ d_{j+1} =_{\mathrm{Id}} d_j \circ d_i$ ($i \le j$) strictly via
+\texttt{Id} in \texttt{V}.
+A \emph{Segal $A_\infty$-monoid} (\texttt{AInfMonoid : V\textsubscript{1}}) is a reduced
+($\mathrm{isContr}(X_0)$) strict semi-simplicial type whose spine maps
+$\mathrm{spine}_n : X_n \to (\mathrm{Fin}\,n \to X_1)$ are fibrant equivalences
+in $\mathcal{U}$. It is an \emph{$A_\infty$-group} (\texttt{AInfGroup : V\textsubscript{1}}) if,
+in addition, the shear map $(d_2, d_1) : X_2 \to X_1 \times X_1$ is a fibrant
+equivalence.
+\end{definition}
+
+\begin{lstlisting}
+def StrictSemiSimplicialType : V₁
+ := Σ (X : ℕ -> U)
+      (d : Π (n : ℕ), Fin (succ (succ n)) -> X (succ n) -> X n)
+      (faceId0 : Π (n : ℕ) (j : Fin (succ (succ n))) (x : X (succ (succ n))),
+                   Id (X n)
+                     (d n (fzero (succ n)) (d (succ n) (fsucc (succ (succ n)) j) x))
+                     (d n j (d (succ n) (fzero (succ (succ n))) x))),
+      Π (n : ℕ) (i : Fin (succ n)) (j : Fin (succ n)) (x : X (succ (succ n))),
+        Id (X n)
+          (d n (fsucc (succ n) i) (d (succ n) (fsucc (succ (succ n)) (fsucc (succ n) j)) x))
+          (d n (fsucc (succ n) j) (d (succ n) (fsucc (succ (succ n)) (finEmbed (succ n) i)) x))
+
+def AInfMonoid : V₁
+ := Σ (S : StrictSemiSimplicialType)
+      (reduced : isContr (sstObj S zero))
+      (segal2 : isEquiv (sstObj S two) (prod (sstObj S one) (sstObj S one)) (sstSpine2 S))
+      (segal3 : isEquiv (sstObj S three) (prod (sstObj S one) (prod (sstObj S one) (sstObj S one))) (sstSpine3 S)),
+      Π (n : ℕ), Σ (spineN : sstObj S n -> (Fin n -> sstObj S one)),
+                   isEquiv (sstObj S n) (Fin n -> sstObj S one) spineN
+
+def AInfGroup : V₁
+ := Σ (M : AInfMonoid),
+      isEquiv (sstObj M.1 two) (prod (aInfCarrier M) (aInfCarrier M)) (sstShear2 M.1)
+
+def S3AInfGroup : V₁
+ := Σ (G : AInfGroup), equiv (aInfCarrier G.1) (sphere three)
+\end{lstlisting}
+
+\begin{definition}[Fat Geometric Realization and Faithful $\mathrm{BSU}(2), \mathrm{BSU}(n), \mathrm{BSO}(n)$]
+For any \texttt{S : StrictSemiSimplicialType}, its \emph{$1$-skeleton}
+\texttt{B1AInf} is constructed concretely as the homotopy coequalizer
+$\mathrm{Coeq}(d_0, d_1 : X_1 \rightrightarrows X_0)$, yielding a concrete loop
+\texttt{b1Loop M x : Path (B1AInf M) (b1Base M) (b1Base M)} for every
+$x \in X_1$. Its \emph{fat geometric realization} \texttt{FatRealization S}
+is the universal homotopy colimit $\|S\| = \mathrm{hocolim}_{\Delta_+^{\mathrm{op}}} S$
+in $\mathcal{U}$.
+The classifying space of any $A_\infty$-group $G$ is then defined faithfully as
+\[
+  BG :\equiv \mathrm{ClassifyAInf}(G, R) :\equiv \|G_\bullet\|,
+\]
+giving $\mathrm{BSU}(2) :\equiv \|S^3_\bullet\|$ (\texttt{BSU2}) and the full
+$A_\infty$-nerve towers \texttt{BSUAInfTower} and \texttt{BSOAInfTower}.
+\end{definition}
+
+\begin{lstlisting}
+def FatRealization (S : StrictSemiSimplicialType) : U₁
+ := Σ (B : U)
+      (coc : SSTCocone S B),
+      Π (Y : U), isEquiv (B -> Y) (SSTCocone S Y)
+        (λ (f : B -> Y),
+          (λ (n : ℕ) (x : sstObj S n), f (coc.1 n x),
+           λ (n : ℕ) (i : Fin (succ (succ n))) (x : sstObj S (succ n)),
+             <j> f (coc.2 n i x @ j)))
+
+def BSU2 (G : S3AInfGroup) (R : FatRealization G.1.1.1) : U
+ := ClassifyAInf G.1 R
+\end{lstlisting}
+
+\section{The Octonionic Hopf Fibration $S^7 \hookrightarrow S^{15} \twoheadrightarrow S^8$}
+
+In \texttt{library/mathematics/homotopy/bsu.anders}, we separate the open
+$A_\infty$-coherence input from the fully constructive Hopf--Cayley--Dickson
+machinery.
+
+\subsection{From Associative $S^3$ to an H-Space on $S^7$}
+
+Given an imaginaroid structure $\mathcal{I}_{S^3}$ on $S^3 \simeq \Sigma S^2$
+together with its associativity witness $\mathrm{ImAssoc}(S^2, \mathcal{I}_{S^3})$
+(which is the level-$3$ shadow of $\mathrm{BSU}(2)$ by Theorem~\ref{thm:bsu2-assoc}),
+the Buchholtz--Rijke Cayley--Dickson doubling functor \texttt{cd-h-space}
+(already proved axiom-free in \texttt{imaginaroid.anders}) produces an H-space on
+the join $S^3 * S^3$, which transports across the sphere-join equivalence
+\texttt{join-sphere three three} $: S^3 * S^3 \simeq S^7$ to an H-space on $S^7$:
+
+\begin{lstlisting}
+def S7-hspace-from-cd (imS3 : Imaginaroid (sphere two))
+    (assocS3 : ImAssoc (sphere two) imS3) : HSpace (sphere seven)
+ := h-space-equiv-closed (join (sphere three) (sphere three))
+      (cd-h-space (sphere two) imS3 assocS3)
+      (sphere seven)
+      (join-sphere three three)
+\end{lstlisting}
+
+\subsection{Connectedness of $S^7$, Equivariant Multiplication, and the Hopf Map}
+
+\begin{theorem}[Path-Connectedness of $S^7$ and Invertible Multiplication]
+The $7$-sphere $S^7$ is $0$-connected (proved constructively via $S^7 \simeq S^3 * S^3$
+and connectedness of joins). Consequently, for \emph{any} H-space structure
+$H : \mathrm{HSpace}(S^7)$, both left and right multiplications
+$a \cdot (-)$ and $(-) \cdot a$ are equivalences $S^7 \simeq S^7$.
+\end{theorem}
+
+\begin{theorem}[Octonionic Hopf Fibration and Cayley Plane $\mathbb{O}P^2$]
+For any H-space $H : \mathrm{HSpace}(S^7)$ (in particular, the Cayley--Dickson
+H-space \texttt{S7-hspace-from-cd} induced by an associative imaginaroid on $S^3$),
+applying the Hopf construction yields:
+\begin{enumerate}
+    \item A fiber family $\mathrm{Hopf}_{\mathbb{O}} : S^8 \to \mathcal{U}$ whose fiber over the basepoint is $S^7$.
+    \item An equivalence of total spaces
+    \[
+      \Bigl(\Sigma (x : S^8),\, \mathrm{Hopf}_{\mathbb{O}}(x)\Bigr) \simeq S^7 * S^7 \simeq S^{15}.
+    \]
+    \item The octonionic Hopf fibration map $h_{\mathbb{O}} : S^{15} \to S^8$.
+    \item The Cayley projective plane $\mathbb{O}P^2 :\equiv \mathrm{pushout}(S^8, \mathbf{1}, S^{15}, h_{\mathbb{O}}, \lambda \_.\,\star)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{lstlisting}
+def octonionic-hopf-fiber (S7H : HSpace (sphere seven)) : sphere eight -> U
+ := Hopf (sphere seven) S7H (S7-equiv-mul S7H)
+
+def octonionic-hopf-total (S7H : HSpace (sphere seven))
+  : equiv (Σ (x : sphere eight), octonionic-hopf-fiber S7H x) (sphere fifteen)
+ := compEquiv (Σ (x : sphere eight), octonionic-hopf-fiber S7H x)
+      (join (sphere seven) (sphere seven)) (sphere fifteen)
+      (hopf-total (sphere seven) S7H (S7-equiv-mul S7H))
+      (join-sphere seven seven)
+
+def octonionic-hopf (S7H : HSpace (sphere seven)) (x : sphere fifteen) : sphere eight
+ := (inv-equiv (Σ (z : sphere eight), octonionic-hopf-fiber S7H z)
+       (sphere fifteen) (octonionic-hopf-total S7H) x).1
+
+def OP2 (S7H : HSpace (sphere seven)) : U
+ := pushout (sphere eight) 𝟏 (sphere fifteen) (octonionic-hopf S7H)
+      (λ (_ : sphere fifteen), ★)
+\end{lstlisting}
+
+\begin{thebibliography}{9}
+\bibitem{buchholtz-rijke-cd}
+Ulrik Buchholtz and Egbert Rijke,
+\emph{The Cayley--Dickson Construction in Homotopy Type Theory},
+arXiv:1610.01134, 2016/2018.
+
+\bibitem{buchholtz-doorn-rijke}
+Ulrik Buchholtz, Floris van Doorn, and Egbert Rijke,
+\emph{Higher Groups in Homotopy Type Theory},
+LICS 2018, arXiv:1802.04315.
+
+\bibitem{stasheff}
+James D.\ Stasheff,
+\emph{Homotopy Associativity of H-Spaces, I \& II},
+Transactions of the American Mathematical Society 108 (1963), 275--312.
+
+\bibitem{adams-hopf}
+J.\ Frank Adams,
+\emph{On the Non-Existence of Elements of Hopf Invariant One},
+Annals of Mathematics 72 (1960), 20--104.
+
+\bibitem{hottbook}
+The Univalent Foundations Program,
+\emph{Homotopy Type Theory: Univalent Foundations of Mathematics},
+Institute for Advanced Study, 2013.
+\end{thebibliography}
+
+\end{document}

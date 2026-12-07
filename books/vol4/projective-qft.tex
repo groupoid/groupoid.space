@@ -25,7 +25,7 @@
 \newcommand{\RP}{\mathbb{RP}}
 \newcommand{\CP}{\mathbb{CP}}
 \newcommand{\R}{\mathbb{R}}
-\newcommand{\C}{\mathbb{C}}
+%\newcommand{\C}{\mathbb{C}}
 \newcommand{\Hom}{\mathrm{Hom}}
 \newcommand{\id}{\mathrm{id}}
 \newcommand{\PGL}{\mathrm{PGL}}
@@ -543,7 +543,7 @@ table of~\cite{GIArch}, and we place the theories of this note as follows.
 \hline
 Theory & Vertex & Status \\
 \hline
-Wightman theory on a fixed background & \((\Delta,\mathbf{2},\mathbf{1})\) & axiomatic fragment \\
+Wightman theory on a fixed background & \((\Delta,\mathbf{2},\mathbb{H})\) & axiomatic fragment \\
 Cohesive conformal geometry, Bach & \((\nabla,\mathbb{N},\mathbf{1})\) & Mannheim, classical \\
 Anomalies, differential cohomology & Jack, toward \((\nabla,\mathbb{N},\mathbb{H})\) & Freed \\
 Linear quantum parent & \((\nabla,\mathbb{N},\mathbb{H})\) & Urs; M-theory is a proposal \\
@@ -666,6 +666,180 @@ needs a new primitive for every regime, and a proposed GUT that occupies only
 one vertex, are the same mistake in two directions.
 \end{remark}
 
+\begin{remark}[Where the simplicity goes]
+Each theory in the diagram is as simple as its own literature says.
+The Bach equation is one tensor equation.  The quantum cohomology of
+\(\CP^n\) is one quotient ring.  A Wightman distribution is one tempered
+section.  A rotation curve is one function of \(r\).  The lattice does not
+replace any of these by a more complicated equation of motion.
+
+The complication appears only when one asks them to be the same object.
+The usual operations are already the arrows of the cospan and of the cube,
+and they are easy to write down: set the Novikov parameter to zero, forget
+the curvature, integrate out the conformal factor, contract de~Sitter to
+Poincar\'e, flip the sign of \(t\).  Each is a forgetful map.  None is
+invertible.  Nobody in the subject claims that they are.  Effective field
+theory is the statement that integrating out is not an equivalence, and a
+grand unified theory in the sense of a simple gauge group broken to the
+Standard Model is a proposed parent with non-invertible arrows pointing out
+of it.  The belief is not that the infrared map inverts.  The belief is that
+a parent exists and is simple.
+
+This note does not adopt that belief, and does not refute it experimentally.
+What it refuses is a parent whose only construction is the demand that the
+images match.  Conformal gravity is a parent for Einstein, Maxwell, and the
+cosmic potential, because the Bach equation is written down and the infrared
+maps are derived.  It is not thereby a parent for M-theory or for loop
+quantum gravity.  Those would be further parents, or further vertices, and
+each has to be built.  Recording the loss is bookkeeping.  It is
+meta-theoretical in the same way that a change of variables is
+meta-theoretical --- it talks about theories, because the question was about
+theories.  The fields stay where the physicists put them.  Calling the
+result a new foundation would be a misreading of a ledger.
+\end{remark}
+
+\section{Physics on the cube and the spines}
+\label{sec:classify}
+
+A theory is placed by the presentation one actually writes, not by the
+prestige of its name.  The same equations can be strict or cohesive.  The
+strict PDE lives at \(\Delta\); its internalisation in differential cohesion
+lives at \(\nabla\).  Interpretations are not vertices.  The renormalisation
+group is a flow at a fixed vertex, not a fourth axis.  ``Quantum gravity''
+is not a vertex: it is the name of an arrow that has not been constructed.
+
+The axes are those of~\cite{GIArch}.  \(\Delta\) is a fixed background,
+\(\nabla\) a cohesive or directed one.  \(\mathbf{2}\) is \(1\)-categorical
+data, \(\mathbb{N}\) higher groupoidal data.  \(\mathbf{1}\) is cartesian
+and classical, \(\mathbb{H}\) is linear, stable, or spectral.
+
+\begin{center}
+\begin{tabular}{p{2.6cm}p{11.2cm}}
+\hline
+Vertex & Native occupants \\
+\hline
+\((\Delta,\mathbf{2},\mathbf{1})\) &
+Newton, Lagrange, Hamilton; thermodynamics; hydrodynamics and continuum
+mechanics; Maxwell and Einstein as classical PDEs; Klein geometries
+(Minkowski, Galilei, Carroll, Newton--Cartan, de~Sitter) as spaces of
+points. \\
+\((\Delta,\mathbf{2},\mathbb{H})\) &
+von Neumann quantum mechanics; finite-dimensional qubits; Wightman theory;
+Haag--Kastler nets; the \(S\)-matrix on a fixed background; the Standard
+Model and the gauge-group proposals \(\mathrm{SU}(5)\), \(\mathrm{SO}(10)\)
+as quantum gauge theories on that background; Fermi liquids; Connes spectral
+triples. \\
+\((\Delta,\mathbb{N},\mathbf{1})\) &
+Classical \(\sigma\)-models; solitons, monopoles, and defects as homotopy
+classes; configuration spaces \(\mathrm{Map}(\Sigma,X)\) before any
+quantization. \\
+\((\Delta,\mathbb{N},\mathbb{H})\) &
+BV/BRST and the quantum master equation on a fixed manifold; factorization
+algebras; string field theory; a worldsheet conformal field theory as a
+homotopy-coherent operator algebra. \\
+\((\nabla,\mathbf{2},\mathbf{1})\) &
+Synthetic continuum mechanics; ordinary principal bundles internal to
+differential cohesion, truncated at \(1\)-types; Bargmann and Newton--Cartan
+geometry as cohesive but strict. \\
+\((\nabla,\mathbf{2},\mathbb{H})\) &
+Non-extended Atiyah theories, functors \(\mathrm{Bord}\to\mathrm{Vect}\);
+spin networks, spin foams, causal sets, Regge calculus, group field theory,
+tensor models, lattice gauge theory.  This is the Dan vertex of~\cite{GIArch}. \\
+\((\nabla,\mathbb{N},\mathbf{1})\) &
+Classical fields in differential cohesion: Yang--Mills, vacuum general
+relativity, the Bach equation, conformal-to-flat de~Sitter, shape dynamics,
+classical supergravity.  The Felix vertex.  No spectra yet. \\
+\((\nabla,\mathbb{N},\mathbb{H})\) &
+Quantum gauge theory in cohesive homotopy type theory; Freed--Hopkins
+invertible phases; differential \(K\)-theory; fully extended topological
+field theory; topological order and anyons.  The M-theory proposal lands
+here only as a proposal.  Jack, then Urs. \\
+\hline
+\end{tabular}
+\end{center}
+
+Two corrections to the smaller table above are built into this one.
+Wightman theory is linear, so it sits at \(\mathbb{H}\), not at the classical
+vertex.  A grand unified gauge group does not get a vertex of its own: if
+the Standard Model is a quantum gauge theory on a fixed background, then
+\(\mathrm{SU}(5)\) is the same vertex with a different group and a
+non-invertible arrow down to the residual subgroup.  The cohesive lift of
+that same Lagrangian is a different presentation, at
+\((\nabla,\mathbb{N},\mathbb{H})\), not a different Standard Model.
+
+The spines cut across the cube.  They record which internal language can
+say the theory, not a second opinion about the physics.
+
+\begin{center}
+\begin{tabular}{p{2.4cm}p{11.4cm}}
+\hline
+Layer & What it is allowed to say \\
+\hline
+Laurent, Spine~I &
+Reals, measures, limits.  Rotation curves, post-Newtonian expansions,
+hydrodynamics, numerical relativity, equilibrium thermodynamics.  Also every
+infrared image that has forgotten cohesion. \\
+Anders, Spine~II &
+Paths and homotopy classes of classical fields.  Defects.  No scale symmetry,
+no spectra. \\
+Felix, Spine~II &
+\(\shape\), \(\flat\), \(\sharp\), \(\Im\), and the Bose/Fermi grading.
+The Bach equation, conformal classes, classical supergeometry. \\
+Jack, Spine~II &
+Spectra and differential cohomology.  Anomalies, the Bach class as a
+differential character, the index. \\
+Urs, Spine~II &
+Linear types, configuration spaces, branes, anyons.  The only layer in which
+the M-theory proposal can even be stated. \\
+Dan, Spine~III &
+Generators, face maps, relations.  Spin networks and causal sets, written as
+presentations, with no dependent types. \\
+Mike, Spine~III &
+Directed \(1\)-categories.  The category of spacetimes and causal embeddings;
+non-extended bordism. \\
+Ulrik, Spine~III &
+The directed interval and simplicial \(\infty\)-categories.  A directed model
+of extended field theory.  \textbf{Core} forgets direction and lands in
+Anders; it does not produce \(\mathbb{P}(\Hilb)\). \\
+\hline
+\end{tabular}
+\end{center}
+
+Some standard constructions are arrows, and placing them on a vertex is the
+mistake the cube is for.
+
+\begin{itemize}
+  \item \(\hbar\to 0\) runs from \(\mathbb{H}\) to \(\mathbf{1}\).  It is not
+        invertible, and there is no general reverse arrow called quantization.
+  \item Integrating out a heavy field, and breaking \(\mathrm{SU}(5)\) to the
+        Standard Model group, stay inside \((\Delta,\mathbf{2},\mathbb{H})\).
+        They change the Lagrangian.  They do not change the vertex.
+  \item In\"on\"u--Wigner contraction moves between Klein geometries inside
+        \((\Delta,\mathbf{2},\mathbf{1})\), or between their quantum lifts
+        inside \((\Delta,\mathbf{2},\mathbb{H})\).
+  \item A signature flip is a path of quadratic forms.  After localisation at
+        shape equivalences it is a semi-isomorphism, not a new vertex
+        (Section~\ref{sec:modal}).
+  \item Setting the Novikov parameter to zero, and forgetting curvature, are
+        the two legs of Proposition~\ref{prop:cospan}.  Both land in ordinary
+        cohomology.  Neither is a theory of everything.
+  \item Integrating out the conformal factor runs from the Felix vertex to
+        Spine~I, and yields the Einstein--Hilbert equation.  The Bach equation
+        does not survive the trip.
+  \item AdS/CFT is a conjectural equivalence between a bulk theory at the
+        Felix vertex, or at its missing quantum lift, and a boundary theory
+        at \((\Delta,\mathbb{N},\mathbb{H})\).  An equivalence between
+        vertices is not itself a vertex.
+  \item Twistor theory and the amplituhedron are Spine~III presentations of
+        amplitudes whose native home is \((\Delta,\mathbb{N},\mathbb{H})\).
+        They are transports, from Dan toward BV.
+  \item The sentence ``quantum gravity'' points at the absent arrow from the
+        Felix vertex \((\nabla,\mathbb{N},\mathbf{1})\) to the Urs vertex
+        \((\nabla,\mathbb{N},\mathbb{H})\) along the gravitational field, or
+        at a parent of both.  Loop quantum gravity, as a proposal, is the Dan
+        shadow of that arrow, not its construction.
+\end{itemize}
+
 \section{Conclusion}
 
 Projective geometry is an ambient Klein geometry for quantum fields, not a
@@ -685,10 +859,9 @@ proposals, placed respectively at the Urs vertex \((\nabla,\mathbb{N},\mathbb{H}
 and at the Dan vertex \((\nabla,\mathbf{2},\mathbb{H})\).  Ordinary
 cohomology, differential cohomology, and quantum cohomology form the cospan
 of Proposition~\ref{prop:cospan}: both refinements map to ordinary cohomology,
-and neither arrow is invertible.  A grand unification compatible with
-the language lattice is the diagram of these vertices together with the
-functors and the information each functor loses.  It is not one Lagrangian,
-and it is not one corner of the cube.
+and neither arrow is invertible.  What a unification can honestly be is that
+diagram together with a record of what each arrow forgets.  Inside each
+vertex the equations stay as simple as they were.
 
 \begin{thebibliography}{99}
 
