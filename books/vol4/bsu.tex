@@ -246,10 +246,12 @@ def StrictSemiSimplicialType : V₁
                    Id (X n)
                      (d n (fzero (succ n)) (d (succ n) (fsucc (succ (succ n)) j) x))
                      (d n j (d (succ n) (fzero (succ (succ n))) x))),
-      Π (n : ℕ) (i : Fin (succ n)) (j : Fin (succ n)) (x : X (succ (succ n))),
-        Id (X n)
-          (d n (fsucc (succ n) i) (d (succ n) (fsucc (succ (succ n)) (fsucc (succ n) j)) x))
-          (d n (fsucc (succ n) j) (d (succ n) (fsucc (succ (succ n)) (finEmbed (succ n) i)) x))
+      Π (n : ℕ) (i j : Fin (succ n)),
+        le (finToNat (succ n) i) (finToNat (succ n) j) ->
+        (Π (x : X (succ (succ n))),
+          Id (X n)
+            (d n (fsucc (succ n) i) (d (succ n) (fsucc (succ (succ n)) (fsucc (succ n) j)) x))
+            (d n (fsucc (succ n) j) (d (succ n) (fsucc (succ (succ n)) (finEmbed (succ n) i)) x)))
 
 def AInfMonoid : V₁
  := Σ (S : StrictSemiSimplicialType)
@@ -265,6 +267,46 @@ def AInfGroup : V₁
 
 def S3AInfGroup : V₁
  := Σ (G : AInfGroup), equiv (aInfCarrier G.1) (sphere three)
+\end{lstlisting}
+
+\begin{definition}[Explicit $n$-Truncated Semi-Simplicial Type $\mathrm{SST}(n)$ and Matching Object]
+For every $n : \mathbb{N}$, the type $\mathrm{SST}(n) : V_1$ of $n$-truncated
+semi-simplicial types is defined uniformly in Anders's Modal HTS by indexing
+fibrant spaces $X_k : \mathcal{U}$ over $k \le n$ and imposing the simplicial
+identities strictly via \texttt{Id} in \texttt{V}; any infinite
+\texttt{StrictSemiSimplicialType} restricts to $\mathrm{SST}(n)$ via
+\texttt{sstTrunc}, and its boundary matching object
+$\partial\Delta^{n+2}(S)$ is given by \texttt{sstBoundary S n : V} together
+with the canonical matching map \texttt{sstMatchMap S n}.
+\end{definition}
+
+\begin{lstlisting}
+def SST (n : ℕ) : V₁
+ := Σ (X : Π (k : ℕ), le k n -> U)
+      (d : Π (k : ℕ) (hk : le (succ k) n),
+             Fin (succ (succ k)) -> X (succ k) hk -> X k (leSuccL k n hk))
+      (faceId0 : Π (k : ℕ) (hk : le (succ (succ k)) n)
+                   (j : Fin (succ (succ k))) (x : X (succ (succ k)) hk),
+                   Id (X k (leSuccL k n (leSuccL (succ k) n hk)))
+                     (d k (leSuccL (succ k) n hk) (fzero (succ k))
+                       (d (succ k) hk (fsucc (succ (succ k)) j) x))
+                     (d k (leSuccL (succ k) n hk) j
+                       (d (succ k) hk (fzero (succ (succ k))) x))),
+      Π (k : ℕ) (hk : le (succ (succ k)) n)
+        (i j : Fin (succ k)),
+        le (finToNat (succ k) i) (finToNat (succ k) j) ->
+        (Π (x : X (succ (succ k)) hk),
+          Id (X k (leSuccL k n (leSuccL (succ k) n hk)))
+            (d k (leSuccL (succ k) n hk) (fsucc (succ k) i)
+              (d (succ k) hk (fsucc (succ (succ k)) (fsucc (succ k) j)) x))
+            (d k (leSuccL (succ k) n hk) (fsucc (succ k) j)
+              (d (succ k) hk (fsucc (succ (succ k)) (finEmbed (succ k) i)) x)))
+
+def sstTrunc (n : ℕ) (S : StrictSemiSimplicialType) : SST n
+ := (λ (k : ℕ) (_ : le k n), sstObj S k,
+     (λ (k : ℕ) (_ : le (succ k) n), sstFace S k,
+      (λ (k : ℕ) (_ : le (succ (succ k)) n), S.2.2.1 k,
+       λ (k : ℕ) (_ : le (succ (succ k)) n), S.2.2.2 k)))
 \end{lstlisting}
 
 \begin{definition}[Fat Geometric Realization and Faithful $\mathrm{BSU}(2), \mathrm{BSU}(n), \mathrm{BSO}(n)$]
