@@ -40,12 +40,15 @@ constructed unconditionally, and why the Cayley--Dickson ladder terminates at th
 non-associative $7$-sphere $S^7$ and $\mathbb{O}P^2$.
 \end{abstract}
 
+\newpage
 \ifincludeTOC
 \tableofcontents
 \fi
 
 \newpage
 \section{The Hopf--Cayley--Dickson Hierarchy and Classifying Spaces}
+
+\subsection{Hopf Fibrations and Deloopings}
 
 In homotopy theory, the four classical normed division algebras
 $\mathbb{R}, \mathbb{C}, \mathbb{H}, \mathbb{O}$ induce four sphere fibrations
@@ -55,6 +58,7 @@ corresponding to the four parallelizable spheres $S^0, S^1, S^3, S^7$:
 \begin{table}[h]
 \centering
 \caption{Normed Division Algebras, Parallelizable Spheres, Hopf Fibrations, and Deloopings}
+\noindent\makebox[\textwidth][c]{%
 \begin{tabular}{l|c|c|c|c|c}
 \toprule
 Algebra & Unit Sphere & Algebraic Law & Hopf Fibration & Projective Plane & Classifying Space \\
@@ -65,6 +69,7 @@ $\mathbb{H}$ & $S^3 \simeq \mathrm{SU}(2)$ & $A_\infty$-Group & $S^3 \hookrighta
 $\mathbb{O}$ & $S^7$ & Moufang Loop & $S^7 \hookrightarrow S^{15} \twoheadrightarrow S^8$ & $\mathbb{O}P^2$ & \emph{Does not exist} \\
 \bottomrule
 \end{tabular}
+}
 \end{table}
 
 \subsection{Low-Dimensional Classifying Spaces and $\mathbb{H}P^2$}
@@ -87,7 +92,11 @@ In Anders (\texttt{library/mathematics/homotopy/bsu.anders}), building on
 
 Note that $\mathbb{H}P^2$ is already the $8$-skeleton of $\mathrm{BSU}(2) \simeq \mathbb{H}P^\infty$, constructed completely axiom-free from the Buchholtz--Rijke quaternionic Hopf map formalized in \texttt{hopf.anders}.
 
-\section{Delooping $\mathrm{BSU}(2)$, Associativity of $S^3$, and the Towers $\mathrm{BSU}(n), \mathrm{BSO}(n)$}
+\newpage
+\section{$\mathrm{BSU}(2)$, $\mathrm{BSU}(n), \mathrm{BSO}(n)$, and $S^3$}
+
+\subsection{Delooping $\mathrm{BSU}(2)$}
+
 
 \begin{definition}[Delooping / Classifying Space]
 A \emph{delooping} of a pointed type $(G, g_0)$ is a pointed, $0$-connected type
@@ -100,6 +109,9 @@ $\mathrm{BSU}(2)$ with a basepoint $\pt : \mathrm{BSU}(2)$, connectedness
 $\mathrm{isContr}(\|\mathrm{BSU}(2)\|_0)$, and an equivalence
 $e : (\pt =_{\mathrm{BSU}(2)} \pt) \simeq S^3$.
 \end{definition}
+
+\subsection{Associativity of $S^3$}
+
 
 \begin{theorem}[Delooping Implies Homotopy Associativity on $S^3$]
 \label{thm:bsu2-assoc}
@@ -122,6 +134,8 @@ In Anders this is mechanized directly as \texttt{bsu2MulAssoc} in
 \texttt{bsu.anders}.
 \end{proof}
 
+\subsection{Towers $\mathrm{BSU}(n), \mathrm{BSO}(n)$}
+
 \begin{definition}[Classifying Towers $\mathrm{BSU}(n)$ and $\mathrm{BSO}(n)$]
 The higher classifying spaces are organized into stabilization towers
 characterized by their canonical sphere fibrations:
@@ -143,7 +157,9 @@ characterized by their canonical sphere fibrations:
 \end{enumerate}
 \end{definition}
 
-\section{A Faithful Note on the $A_\infty$-Coherence Obstruction}
+\newpage
+\section{$A_\infty$-Coherence}
+\subsection{A Faithful Note on the $A_\infty$-Coherence Obstruction}
 \label{sec:a-infty}
 
 It is essential to be completely faithful about what is proved unconditionally in
@@ -215,7 +231,7 @@ projective plane $\mathbb{O}P^2 = \mathrm{Cofib}(S^{15} \to S^8)$---and no furth
 ($\mathbb{O}P^3$ does not exist).
 \end{remark}
 
-\section{Expressing $A_\infty$-Groups and Faithful $\mathrm{BSU}(2)$ in Anders Modal HTS}
+\subsection{Expressing $A_\infty$-Groups and Faithful $\mathrm{BSU}(2)$ in HTS}
 \label{sec:a-infty-anders}
 
 Using Anders's two identity types (\texttt{Id} in \texttt{V} with definitional
@@ -243,27 +259,31 @@ def StrictSemiSimplicialType : V₁
  := Σ (X : ℕ -> U)
       (d : Π (n : ℕ), Fin (succ (succ n)) -> X (succ n) -> X n)
       (faceId0 : Π (n : ℕ) (j : Fin (succ (succ n))) (x : X (succ (succ n))),
-                   Id (X n)
-                     (d n (fzero (succ n)) (d (succ n) (fsucc (succ (succ n)) j) x))
-                     (d n j (d (succ n) (fzero (succ (succ n))) x))),
+        Id (X n) (d n (fzero (succ n)) (d (succ n) (fsucc (succ (succ n)) j) x))
+                 (d n j (d (succ n) (fzero (succ (succ n))) x))),
       Π (n : ℕ) (i j : Fin (succ n)),
         le (finToNat (succ n) i) (finToNat (succ n) j) ->
-        (Π (x : X (succ (succ n))),
-          Id (X n)
-            (d n (fsucc (succ n) i) (d (succ n) (fsucc (succ (succ n)) (fsucc (succ n) j)) x))
-            (d n (fsucc (succ n) j) (d (succ n) (fsucc (succ (succ n)) (finEmbed (succ n) i)) x)))
+        (Π (x : X (succ (succ n))), Id (X n)
+            (d n (fsucc (succ n) i) (d (succ n)
+                 (fsucc (succ (succ n)) (fsucc (succ n) j)) x))
+            (d n (fsucc (succ n) j) (d (succ n)
+                 (fsucc (succ (succ n)) (finEmbed (succ n) i)) x)))
 
 def AInfMonoid : V₁
  := Σ (S : StrictSemiSimplicialType)
       (reduced : isContr (sstObj S zero))
-      (segal2 : isEquiv (sstObj S two) (prod (sstObj S one) (sstObj S one)) (sstSpine2 S))
-      (segal3 : isEquiv (sstObj S three) (prod (sstObj S one) (prod (sstObj S one) (sstObj S one))) (sstSpine3 S)),
+      (segal2 : isEquiv (sstObj S two)
+                (prod (sstObj S one) (sstObj S one)) (sstSpine2 S))
+      (segal3 : isEquiv (sstObj S three) (prod (sstObj S one)
+                (prod (sstObj S one) (sstObj S one))) (sstSpine3 S)),
       Π (n : ℕ), Σ (spineN : sstObj S n -> (Fin n -> sstObj S one)),
                    isEquiv (sstObj S n) (Fin n -> sstObj S one) spineN
 
 def AInfGroup : V₁
  := Σ (M : AInfMonoid),
-      isEquiv (sstObj M.1 two) (prod (aInfCarrier M) (aInfCarrier M)) (sstShear2 M.1)
+      isEquiv (sstObj M.1 two)
+              (prod (aInfCarrier M) (aInfCarrier M))
+              (sstShear2 M.1)
 
 def S3AInfGroup : V₁
  := Σ (G : AInfGroup), equiv (aInfCarrier G.1) (sphere three)
@@ -309,8 +329,9 @@ def sstTrunc (n : ℕ) (S : StrictSemiSimplicialType) : SST n
        λ (k : ℕ) (_ : le (succ (succ k)) n), S.2.2.2 k)))
 \end{lstlisting}
 
-\begin{definition}[Fat Geometric Realization and Faithful $\mathrm{BSU}(2), \mathrm{BSU}(n), \mathrm{BSO}(n)$]
-For any \texttt{S : StrictSemiSimplicialType}, its \emph{$1$-skeleton}
+\begin{definition}[Fat Geometric Realization]
+Fat Geometric Realization and Faithful $\mathrm{BSU}(2), \mathrm{BSU}(n), \mathrm{BSO}(n)$]
+For any $S$ from strict semi-simplicial type, its \emph{$1$-skeleton}
 \texttt{B1AInf} is constructed concretely as the homotopy coequalizer
 $\mathrm{Coeq}(d_0, d_1 : X_1 \rightrightarrows X_0)$, yielding a concrete loop
 \texttt{b1Loop M x : Path (B1AInf M) (b1Base M) (b1Base M)} for every
@@ -364,7 +385,7 @@ def S7-hspace-from-cd (imS3 : Imaginaroid (sphere two))
       (join-sphere three three)
 \end{lstlisting}
 
-\subsection{Connectedness of $S^7$, Equivariant Multiplication, and the Hopf Map}
+\subsection{Connectedness of $S^7$, Equivariant Mult, and the Hopf Map}
 
 \begin{theorem}[Path-Connectedness of $S^7$ and Invertible Multiplication]
 The $7$-sphere $S^7$ is $0$-connected (proved constructively via $S^7 \simeq S^3 * S^3$
@@ -399,7 +420,8 @@ def octonionic-hopf-total (S7H : HSpace (sphere seven))
       (hopf-total (sphere seven) S7H (S7-equiv-mul S7H))
       (join-sphere seven seven)
 
-def octonionic-hopf (S7H : HSpace (sphere seven)) (x : sphere fifteen) : sphere eight
+def octonionic-hopf (S7H : HSpace (sphere seven)) (x : sphere fifteen)
+  : sphere eight
  := (inv-equiv (Σ (z : sphere eight), octonionic-hopf-fiber S7H z)
        (sphere fifteen) (octonionic-hopf-total S7H) x).1
 
