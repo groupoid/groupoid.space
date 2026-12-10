@@ -12,7 +12,7 @@
 \maketitle
 
 \begin{abstract}
-We present several interpretations of the Pythagorean relation \(a^2+b^2=c^2\) (and its normalised form \(x^2+y^2=1\)) in distinct algebraic contexts: the classical geometric setting, the arithmetic of Noetherian rings (via the irrationality of \(\sqrt{2}\)), commutative algebras equipped with a trigonometric structure, formal power series rings, and differential rings. These interpretations are unified within the framework of geometric theories and their classifying toposes. We give precise definitions of the relevant categories and toposes, construct the associated geometric morphisms, and describe the functors that transport the Pythagorean identity between them. The differential case is further illuminated by the synthetic perspective of modal homotopy type theory and Lawvere’s axiomatic cohesion.
+We present interpretations of the Pythagorean relation \(a^2+b^2=c^2\) (and its normalised form \(x^2+y^2=1\)) in distinct algebraic contexts: the classical geometric setting, the arithmetic of Noetherian rings (via the irrationality of \(\sqrt{2}\)), commutative algebras equipped with a trigonometric structure, formal power series rings, differential rings, inner product spaces, and the three geometries of constant curvature (spherical, elliptic, and hyperbolic). These interpretations are unified within the framework of geometric theories and their classifying toposes. For each interpretation we record the underlying category by its objects and its morphisms, construct the associated geometric morphisms, and describe the functors that transport the Pythagorean identity between them. The differential case is further illuminated by the synthetic perspective of modal homotopy type theory and Lawvere’s axiomatic cohesion.
 \end{abstract}
 
 \tableofcontents
@@ -32,18 +32,20 @@ The same algebraic relation appears in widely different mathematical environment
 \item the arithmetic of the integers and, more generally, of Noetherian domains (irrationality of \(\sqrt{2}\));
 \item commutative algebras containing elements that behave like sine and cosine, satisfying both the algebraic identity and the differential relations of the trigonometric functions;
 \item the ring of formal power series, where the identity follows from the Cauchy product of the Taylor series of sine and cosine;
-\item differential rings, where the identity differentiates to the orthogonality relation \(x\,Dx + y\,Dy = 0\).
+\item differential rings, where differentiation of the identity produces an orthogonality relation on the tangent of the unit circle;
+\item inner product spaces, where two orthogonal vectors satisfy the additivity of the squared norm;
+\item the three geometries of constant curvature---spherical, elliptic, and hyperbolic---in which a right angle is expressed by a cosine, a quadrance, or a hyperbolic cosine.
 \end{itemize}
 Each of these realisations may be viewed as a model of a suitable geometric theory. The classifying topos of such a theory provides a universal environment in which the identity lives, and geometric morphisms between classifying toposes implement the transport of the identity from one context to another.
 
-The present note makes this perspective precise. We introduce the geometric theories corresponding to the four algebraic interpretations, describe their classifying toposes, and exhibit the functors and geometric morphisms that realise the transports.
+The present note makes this perspective precise. For each interpretation we record the underlying category by its objects and its morphisms, introduce the corresponding geometric theory and classifying topos, and exhibit the geometric morphisms that realise the transports.
 
 \section{Interpretations}
 
 \subsection{Classical and arithmetic formulations}
 
 \begin{definition}
-Let \(\mathbf{CommRing}\) be the category of commutative unital rings and unital ring homomorphisms. Let \(\mathbf{Noeth}\) be the full subcategory of Noetherian commutative rings.
+Let \(\mathbf{CommRing}\) be the category whose objects are commutative unital rings and whose morphisms are unital ring homomorphisms. Let \(\mathbf{Noeth}\) be the full subcategory whose objects are the Noetherian commutative rings and whose morphisms are the unital ring homomorphisms between them.
 \end{definition}
 
 The classical proof that \(\sqrt{2}\) is irrational may be rephrased as the statement that the equation \(X^2-2=0\) has no solution in the ring \(\mathbb{Z}\). More generally:
@@ -57,17 +59,19 @@ In the special case \(R=\mathbb{Z}\) one recovers the familiar argument that rel
 
 Thus the irrationality of \(\sqrt{2}\) may be regarded as a Pythagorean statement internal to the category \(\mathbf{Noeth}\).
 
+The same statement has a purely multiplicative form. The objects of the category of Euclid semigroups are commutative, associative, left-cancellative semigroups, and the morphisms are the maps that preserve the multiplication. In any such semigroup, a prime element whose divisibility relation admits Noetherian induction is not a square. The ring \(\mathbb{Z}\), read through its positive multiplicative semigroup, is the classical case.
+
 \subsection{Commutative trigonometry}
 
 \begin{definition}
 \label{def:trig-alg}
-A \emph{trigonometric algebra} is a commutative unital ring \(A\) equipped with a derivation \(D:A\to A\) (i.e., an additive map satisfying the Leibniz rule and \(D(1)=0\)) together with a pair of elements \(s,c\in A\) satisfying
+The objects of \(\mathbf{TrigAlg}\) are trigonometric algebras: a commutative unital ring \(A\) equipped with a derivation \(D:A\to A\) (an additive map satisfying the Leibniz rule and \(D(1)=0\)) together with a pair of elements \(s,c\in A\) satisfying
 \[
 s^2 + c^2 = 1,\qquad
 D(s)=c,\qquad
 D(c)=-s.
 \]
-A morphism of trigonometric algebras is a unital ring homomorphism that preserves the derivation and the distinguished elements \(s\) and \(c\). We write \(\mathbf{TrigAlg}\) for the resulting category.
+The morphisms are the unital ring homomorphisms that commute with the derivations and preserve the distinguished elements.
 \end{definition}
 
 The forgetful functor
@@ -112,28 +116,106 @@ and moreover
 
 The identity is proved by comparing coefficients: the constant term is \(1\), and for every positive degree the binomial theorem yields a vanishing sum. Differentiation of the series yields the differential relations. Thus \((\mathbb{Q}[[X]],\frac{d}{dX},\sin X,\cos X)\) is an object of \(\mathbf{TrigAlg}\).
 
+The coefficient category is \(\mathbf{CommRing}\). A unital ring homomorphism \(R\to S\) acts on a series by acting on each coefficient, and this action preserves addition and the Cauchy product, so \(R\mapsto R[[X]]\) is functorial in the coefficients. After rationalisation it lands in \(\mathbf{TrigAlg}\).
+
 \subsection{Differential rings and the differentiated Pythagorean identity}
 
 \begin{definition}
-A \emph{differential ring} is a commutative unital ring \(A\) equipped with a derivation \(D:A\to A\). Morphisms are ring homomorphisms that commute with the derivations. We write \(\mathbf{DiffRing}\) for the resulting category.
+The objects of \(\mathbf{DiffRing}\) are differential rings: a commutative unital ring \(A\) equipped with a derivation \(D:A\to A\). The morphisms are the unital ring homomorphisms that commute with the derivations.
 \end{definition}
 
-Differentiating the relation \(x^2+y^2=1\) immediately yields the orthogonality identity
-\[
-x\,Dx + y\,Dy = 0.
-\]
-This is the infinitesimal form of the Pythagorean theorem: the radial vector is orthogonal to the tangent vector on the unit circle.
+The Leibniz rule gives \(D(x^2)=x\,Dx+x\,Dx\), and likewise for \(y\). It does not, by itself, identify \(x\,Dx+x\,Dx\) with a cancelled term \(x\,Dx\): that identification uses the law \(z+z=0\to z=0\), which holds when \(2\) is cancellable and fails in characteristic \(2\).
 
 \begin{proposition}
 \label{prop:diff}
 In any differential ring, the sequent
 \[
-x^2+y^2=1\vdash x\,Dx+y\,Dy=0
+x^2+y^2=1\vdash (x\,Dx+x\,Dx)+(y\,Dy+y\,Dy)=0
 \]
-is valid.
+is valid. If \(z+z=0\) implies \(z=0\), the same hypothesis yields \(x\,Dx+y\,Dy=0\).
 \end{proposition}
 
-Thus every differential ring is a model of a geometric theory in which the differentiated Pythagorean identity holds.
+In a trigonometric algebra the cancelled orthogonality of the distinguished elements does not need this cancellation law. Substituting \(D(s)=c\) and \(D(c)=-s\) gives
+\[
+s\,D(s)+c\,D(c)=sc+c(-s)=0
+\]
+by commutativity of multiplication. The cancelled form is the infinitesimal Pythagorean theorem: along the unit circle, the radial vector is orthogonal to the tangent. Thus every differential ring is a model of a geometric theory in which the duplicated sequent holds, and every trigonometric algebra satisfies the classical orthogonality of \(s\) and \(c\).
+
+\subsection{Inner product spaces}
+
+\begin{definition}
+\label{def:ips}
+Fix a field \(F\). The objects of \(\mathbf{Vect}_F\) are the vector spaces over \(F\), and the morphisms are the \(F\)-linear maps. Allowing the scalar field to vary, the objects of \(\mathbf{Vect}\) are pairs \((F,V)\) consisting of a field and a vector space over it, and the morphisms are the semilinear maps: a field homomorphism \(\varphi\colon F\to G\) together with an additive map that intertwines the two scalar actions through \(\varphi\).
+
+Fix a commutative unital ring \(R\). The objects of \(\mathbf{Mod}_R\) are the left \(R\)-modules, and the morphisms are the \(R\)-linear maps. An \emph{inner product space} over \(R\) is such a module equipped with a symmetric \(R\)-bilinear form \(\langle-,-\rangle\) taking values in \(R\). The objects of \(\mathbf{IPS}_R\) are the inner product spaces over \(R\). The morphisms are the \(R\)-linear maps that preserve the form. If the scalar ring is allowed to vary, a morphism is a unital ring homomorphism together with a form-preserving semilinear map.
+\end{definition}
+
+Write \(\|x\|^2=\langle x,x\rangle\).
+
+\begin{theorem}
+\label{thm:ips}
+Let \(x\) and \(y\) be vectors in an inner product space. If \(\langle x,y\rangle=0\), then
+\[
+\|x+y\|^2 = \|x\|^2 + \|y\|^2.
+\]
+\end{theorem}
+
+\begin{proof}
+Expand \(\langle x+y,x+y\rangle\) by bilinearity. Symmetry of the form identifies the two cross terms with \(\langle x,y\rangle\), and the hypothesis kills them.
+\end{proof}
+
+Positive-definiteness of the form is not used. The identity is the orthogonal case of the law of cosines
+\[
+\|x-y\|^2=\|x\|^2+\|y\|^2-2\langle x,y\rangle.
+\]
+The category \(\mathbf{Vect}_F\) has no form, so the identity is not a sequent of a bare vector space. It becomes one when the form is part of the object.
+
+\subsection{Geometries of constant curvature}
+
+The Euclidean identity, the spherical cosine law, and the hyperbolic cosine law are the three constant-curvature forms of a single relation \(\mathrm{cs}_\kappa(c)=\mathrm{cs}_\kappa(a)\,\mathrm{cs}_\kappa(b)\): cosine when the curvature \(\kappa\) is positive, hyperbolic cosine when \(\kappa\) is negative, and the familiar sum of squares in the limit \(\kappa\to 0\).
+
+\begin{definition}
+\label{def:curved}
+The objects of \(\mathbf{Sph}\) are commutative unital rings equipped with six elements \(\cos a\), \(\sin a\), \(\cos b\), \(\sin b\), \(\cos c\), \(\sin c\) such that each pair lies on the circle,
+\[
+\cos^2\theta+\sin^2\theta=1,
+\]
+and \(\cos c=\cos a\cdot\cos b\). The morphisms are the unital ring homomorphisms that preserve the six elements. This is the oriented spherical theorem on \(S^2\): the sign of the cosine distinguishes a side from its supplement.
+
+The objects of \(\mathbf{Ell}\) are commutative unital rings equipped with three quadrances \(q_a,q_b,q_c\) satisfying
+\[
+q_c=q_a+q_b-q_a q_b.
+\]
+The morphisms are the unital ring homomorphisms that preserve the three quadrances. Elliptic geometry works in \(\mathbb{RP}^2\), where antipodes are identified, and the invariant of a side is the quadrance \(q=\sin^2\).
+
+The objects of \(\mathbf{Hyp}\) are commutative unital rings equipped with six elements \(\cosh a\), \(\sinh a\), \(\cosh b\), \(\sinh b\), \(\cosh c\), \(\sinh c\) such that each pair lies on the hyperbola \(\cosh^2\theta-\sinh^2\theta=1\) and \(\cosh c=\cosh a\cdot\cosh b\). The morphisms are the unital ring homomorphisms that preserve the six elements.
+
+The objects of \(\mathbf{HypQuad}\) are commutative unital rings equipped with three quadrances satisfying \(q_c=q_a+q_b+q_a q_b\), the quadrance shadow \(q=\sinh^2\) of the hyperbolic law. The morphisms preserve the three quadrances.
+\end{definition}
+
+\begin{proposition}
+\label{prop:quad}
+A spherical right triangle determines an elliptic one by \(q=\sin^2\): the circle law and \(\cos c=\cos a\cos b\) imply \(q_c=q_a+q_b-q_a q_b\). A hyperbolic right triangle determines an object of \(\mathbf{HypQuad}\) by \(q=\sinh^2\): the hyperbola law and \(\cosh c=\cosh a\cosh b\) imply \(q_c=q_a+q_b+q_a q_b\).
+\end{proposition}
+
+\begin{proof}
+The circle law rewrites \(\sin^2=1-\cos^2\). Therefore
+\begin{align*}
+\sin^2 c
+&=1-\cos^2 a\,\cos^2 b \\
+&=(1-\cos^2 a)+(1-\cos^2 b)-(1-\cos^2 a)(1-\cos^2 b) \\
+&=\sin^2 a+\sin^2 b-\sin^2 a\,\sin^2 b.
+\end{align*}
+The hyperbola law rewrites \(\sinh^2=\cosh^2-1\). Therefore
+\begin{align*}
+\sinh^2 c
+&=\cosh^2 a\,\cosh^2 b-1 \\
+&=(\cosh^2 a-1)+(\cosh^2 b-1)+(\cosh^2 a-1)(\cosh^2 b-1),
+\end{align*}
+which is \(q_a+q_b+q_a q_b\).
+\end{proof}
+
+The Euclidean relation \(q_c=q_a+q_b\) is the common first-order shadow of the two quadrance formulae: the product term carries the sign of the curvature.
 
 \section{Geometric theories and classifying toposes}
 
@@ -157,15 +239,24 @@ where \(\phi\) and \(\psi\) are geometric formulae (built from atomic formulae b
 \exists x\,(x^2=2)\vdash\bot.
 \]
 \item Let \(\mathbb{T}_{\mathrm{diff}}\) be the geometric theory of differential rings (commutative rings with a unary function symbol \(D\) satisfying the axioms of a derivation). The differentiated Pythagorean identity is a theorem of \(\mathbb{T}_{\mathrm{diff}}\) in the sense of Proposition~\ref{prop:diff}.
+\item Let \(\mathbb{T}_{\mathrm{vect}}\) be the algebraic theory of vector spaces over a field, and \(\mathbb{T}_{\mathrm{mod}}\) the algebraic theory of modules over a commutative ring. Neither language contains a form, so neither theory states a Pythagorean sequent.
+\item Let \(\mathbb{T}_{\mathrm{ips}}\) be the theory of inner product spaces: a module with a symmetric bilinear form, and the sequent of Theorem~\ref{thm:ips}.
+\item Let \(\mathbb{T}_{\mathrm{sph}}\) be the theory of spherical right triangles, \(\mathbb{T}_{\mathrm{ell}}\) the theory of elliptic quadrances, \(\mathbb{T}_{\mathrm{hyp}}\) the theory of hyperbolic right triangles, and \(\mathbb{T}_{\mathrm{hypq}}\) the theory of hyperbolic quadrances, as in Definition~\ref{def:curved}. Proposition~\ref{prop:quad} is a theorem of \(\mathbb{T}_{\mathrm{sph}}\) and of \(\mathbb{T}_{\mathrm{hyp}}\).
 \end{enumerate}
 \end{definition}
 
 By the general theory of classifying toposes there exist Grothendieck toposes
 \[
-\mathcal{E}_{\mathrm{ring}},\qquad
-\mathcal{E}_{\mathrm{trig}},\qquad
-\mathcal{E}_{\sqrt{2}},\qquad
-\mathcal{E}_{\mathrm{diff}}
+\mathcal{E}_{\mathrm{ring}},\quad
+\mathcal{E}_{\mathrm{trig}},\quad
+\mathcal{E}_{\sqrt{2}},\quad
+\mathcal{E}_{\mathrm{diff}},\quad
+\mathcal{E}_{\mathrm{vect}},\quad
+\mathcal{E}_{\mathrm{ips}},\quad
+\mathcal{E}_{\mathrm{sph}},\quad
+\mathcal{E}_{\mathrm{ell}},\quad
+\mathcal{E}_{\mathrm{hyp}},\quad
+\mathcal{E}_{\mathrm{hypq}}
 \]
 together with universal models
 \[
@@ -188,7 +279,7 @@ whose inverse-image functor \(f^*\) sends the universal differential ring to the
 \end{theorem}
 
 \begin{proof}[Sketch]
-The theory \(\mathbb{T}_{\mathrm{trig}}\) is a quotient of \(\mathbb{T}_{\mathrm{diff}}\) obtained by adding constants and three equational axioms. By the general duality between quotients of a geometric theory and subtoposes of its classifying topos, there is a corresponding geometric morphism \(f\). The inverse-image functor preserves finite limits and arbitrary colimits, hence preserves the interpretation of geometric formulae; consequently the equalities \(s^2+c^2=1\), \(D(s)=c\) and \(D(c)=-s\) are preserved, and so is the derived identity \(s\,Ds+c\,Dc=0\).
+The theory \(\mathbb{T}_{\mathrm{trig}}\) is a quotient of \(\mathbb{T}_{\mathrm{diff}}\) obtained by adding constants and three equational axioms. By the general duality between quotients of a geometric theory and subtoposes of its classifying topos, there is a corresponding geometric morphism \(f\). The inverse-image functor preserves finite limits and arbitrary colimits, hence preserves the interpretation of geometric formulae; consequently the equalities \(s^2+c^2=1\), \(D(s)=c\) and \(D(c)=-s\) are preserved. The differentiated sequent of Proposition~\ref{prop:diff} is a theorem of \(\mathbb{T}_{\mathrm{diff}}\), so it holds in the underlying differential ring. Substituting the two differential relations then gives the cancelled orthogonality \(s\,Ds+c\,Dc=0\).
 \end{proof}
 
 An analogous geometric morphism
@@ -201,9 +292,29 @@ There is likewise a geometric morphism
 \[
 h:\mathcal{E}_{\mathrm{diff}}\to\mathcal{E}_{\mathrm{ring}}
 \]
-forgetting the derivation; its inverse image transports the differentiated Pythagorean identity to every differential ring.
+whose inverse image forgets the derivation. The differentiated identity mentions \(D\), so it is not a sequent of \(\mathbb{T}_{\mathrm{ring}}\). What \(h^*\) transports is the underlying ring of each differential model. The identity itself remains a theorem of \(\mathbb{T}_{\mathrm{diff}}\), and the morphism \(f\) makes it available in every trigonometric model.
 
-Finally, the construction of formal power series yields a functor
+The same pattern gives
+\[
+\mathcal{E}_{\mathrm{ips}}\to\mathcal{E}_{\mathrm{vect}}
+\qquad\text{and}\qquad
+\mathcal{E}_{\mathrm{ips}}\to\mathcal{E}_{\mathrm{mod}},
+\]
+forgetting the bilinear form and retaining the underlying linear map. Theorem~\ref{thm:ips} is a sequent of \(\mathbb{T}_{\mathrm{ips}}\). It is not a sequent of a bare vector space or of a bare module.
+
+Proposition~\ref{prop:quad} supplies two further geometric morphisms. The inverse image of
+\[
+\mathcal{E}_{\mathrm{sph}}\to\mathcal{E}_{\mathrm{ell}}
+\]
+sends a spherical right triangle to the elliptic quadrances \(q=\sin^2\) of its sides, and carries the cosine law to the quadrance law. The inverse image of
+\[
+\mathcal{E}_{\mathrm{hyp}}\to\mathcal{E}_{\mathrm{hypq}}
+\]
+does the same with \(q=\sinh^2\), carrying the hyperbolic cosine law to \(q_c=q_a+q_b+q_a q_b\).
+
+Finally, forgetting the named elements and retaining the coefficient ring yields geometric morphisms from \(\mathcal{E}_{\mathrm{sph}}\), \(\mathcal{E}_{\mathrm{ell}}\), \(\mathcal{E}_{\mathrm{hyp}}\) and \(\mathcal{E}_{\mathrm{hypq}}\) to \(\mathcal{E}_{\mathrm{ring}}\). As with \(h\), these inverse images do not interpret the curved sequent in the language of rings. They transport the ring over which the identity is written.
+
+The construction of formal power series yields a functor
 \[
 \mathbf{CommRing}\to\mathbf{TrigAlg},\qquad
 R\mapsto\bigl(R[[X]]_{\mathbb{Q}},\tfrac{d}{dX},\sin X,\cos X\bigr)
@@ -212,11 +323,11 @@ R\mapsto\bigl(R[[X]]_{\mathbb{Q}},\tfrac{d}{dX},\sin X,\cos X\bigr)
 \[
 \mathbf{Set}\to\mathcal{E}_{\mathrm{trig}}.
 \]
-Thus the series identity of Proposition~\ref{prop:series} is recovered as the image of the universal Pythagorean identity under this geometric morphism. The same morphism factors through \(\mathcal{E}_{\mathrm{diff}}\) and recovers the differentiated form as well.
+Thus the series identity of Proposition~\ref{prop:series} is recovered as the image of the universal Pythagorean identity under this geometric morphism. The same morphism factors through \(\mathcal{E}_{\mathrm{diff}}\) and recovers the differentiated sequent of Proposition~\ref{prop:diff}.
 
 \section{Conclusion}
 
-The four algebraic interpretations of the Pythagorean relation---arithmetical (Noetherian rings and the irrationality of \(\sqrt{2}\)), trigonometric (algebras with elements \(s,c\) satisfying the algebraic and differential identities of sine and cosine), analytic (formal power series), and differential (rings with a derivation, in which the identity differentiates to an orthogonality relation)---are models of closely related geometric theories. Their classifying toposes are linked by geometric morphisms that implement a precise form of transport of structure. In this sense the classical Pythagorean theorem, the irrationality of \(\sqrt{2}\), the trigonometric identity, the formal-series identity, and the differentiated orthogonality relation are different shadows of one and the same geometric fact, related by topos-theoretic bridges.
+The interpretations of the Pythagorean relation---arithmetical, trigonometric, analytic, differential, linear, and of constant curvature---are models of closely related geometric theories. Each theory is carried by a category whose objects are the models and whose morphisms are the maps that preserve the structure in which the identity is stated. The classifying toposes are linked by geometric morphisms. Some of these morphisms, such as the passage from a spherical triangle to its elliptic quadrances, transport the identity itself. Others forget the structure the identity mentions---the derivation, the bilinear form, the named sines and cosines---and transport only the underlying ring or module. In this sense the classical theorem, the irrationality of \(\sqrt{2}\), the trigonometric and formal-series identities, the differentiated orthogonality relation, the additivity of the squared norm, and the cosine laws of the three geometries are shadows of one geometric fact, related by topos-theoretic bridges.
 
 \begin{thebibliography}{9}
 \bibitem{LawvereCohesion}
@@ -243,6 +354,29 @@ Oxford University Press, 2020.
 A.~Kock,
 \emph{Synthetic Differential Geometry},
 2nd ed., Cambridge University Press, 2006.
+
+\bibitem{Menelaus}
+Menelaus of Alexandria,
+\emph{Sphaerica},
+Book~I. The right-angled spherical theorem is the cosine relation of Definition~\ref{def:curved}.
+
+\bibitem{Bolyai}
+J.~Bolyai,
+Appendix scientiam spatii absolute veram exhibens,
+1832;
+N.~I.~Lobachevsky,
+\emph{Geometrische Untersuchungen zur Theorie der Parallellinien},
+Berlin, 1840.
+
+\bibitem{Riemann}
+B.~Riemann,
+\"Uber die Hypothesen, welche der Geometrie zu Grunde liegen,
+\emph{Abhandlungen der K\"oniglichen Gesellschaft der Wissenschaften zu G\"ottingen} 13 (1868).
+
+\bibitem{JordanVN}
+P.~Jordan and J.~von Neumann,
+On inner products in linear, metric spaces,
+\emph{Annals of Mathematics} (2) 36 (1935), 719--723.
 \end{thebibliography}
 
 \end{document}
