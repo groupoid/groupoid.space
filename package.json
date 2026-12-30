@@ -4,7 +4,7 @@
   "description": "Groupoid Infinity Institute",
   "main": "",
   "scripts": {
-    "build": "sass ./styles:./ && pug -O ./framework.js ./index-groupoid.pug -o ./ && pug -O ./framework.js ./institute -o ./institute && pug -O ./framework.js ./misc -o ./misc && pug -O ./framework.js ./runtime -o ./runtime",
+    "build": "sass ./styles:./ && pug -O ./framework.js ./axio -o ./axio && pug -o ./ && pug -O ./framework.js ./institute -o ./institute && pug -O ./framework.js ./misc -o ./misc && pug -O ./framework.js ./runtime -o ./runtime",
     "start": "npm run build",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
