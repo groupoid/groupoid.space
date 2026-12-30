@@ -6,80 +6,137 @@
 
 \begin{document}
 
-\title{Issue XLVI: Colored Spectra}
+\title{Issue XLVI: Seven-Colored Spectra}
 \author{Namdak Tonpa}
 \date{\today}
 
 \maketitle
 
 \begin{abstract}
+We present the seven-colored stratification of Anders Modal Simplicial HTS on
+the Cosmic Cube: (1)~Martin-L\"of dependent types and two-level universes
+(\textbf{MLTT}), (2)~inductive basis (\textbf{Inductive}),
+(3)~Cohen--Coquand--Huber--M\"ortberg cubical structure (\textbf{CCHM}),
+(4)~Dedekind directed structure (\textbf{STT}), (5)~flat and opposite
+modalities with multimodal context locks (\textbf{MTT}), (6)~coequalisers and
+hub-and-spoke discs (\textbf{HIT}), and (7)~the de~Rham infinitesimal modality
+(\textbf{Infinitesimal}). Together these seven orthogonal spectral bands span
+the single Grothendieck $(\infty,1)$-topos
+$\mathcal{X}_{\mathrm{inf}} = \mathrm{Fun}\bigl((\square_{\Delta}\times\mathbf{Weil}^{\mathrm{op}})^{\mathrm{op}},\,\mathcal{S}\bigr)$,
+strictly presented by uniform Kan fibrations over
+$\mathcal{E}_{\mathrm{inf}} = \mathbf{Set}^{(\square_{\mathrm{DM}}\times\square_{\Delta}\times\mathbf{Weil}^{\mathrm{op}})^{\mathrm{op}}}$.
 \end{abstract}
 
 \ifincludeTOC
   \tableofcontents
 \fi
 
-\section{Colored Spectra}
+\section{Seven-Colored Spectra}
 
-The Colored Spectra consists of five flavours (layers):
-1) Fibrational (Pi, Sigma),
-2) Identificational (Strict Equality, Path Spaces, Equivalence, Isomorphism, Homotopy),
-3) Polynomial (W, General Induction, Higher Inductive Types),
-4) Modal (Bose, Fermi, Flat, Sharp, Shape, Crisp, Reduction, Infinitesimal),
-5) Localizational (Local, Graded, Stable, Simplicial).
-\\
-\\
-\noindent \textbf{Fibrational}:
+The Seven-Colored Spectrum decomposes the stratified syntax and semantics of
+modern modal homotopy type theory into seven mutually orthogonal layers
+(bands):
+\begin{enumerate}
+\item \textbf{Red} (dependent fibrations, two-level universes, strict identity);
+\item \textbf{Orange} ($\mathbf{0}, \mathbf{1}, \mathbf{2}, W, \mathbb{N}$);
+\item \textbf{Yellow} (Cohen--Coquand--Huber--M\"ortberg cubical structure);
+\item \textbf{Green} (Dedekind directed structure and synthetic $(\infty,1)$-categories);
+\item \textbf{Blue} (flat and opposite modalities with multimodal context locks);
+\item \textbf{Indigo} (coequalisers and hub-and-spoke discs);
+\item \textbf{Violet} (de~Rham infinitesimal shape modality over $\mathbf{Weil}^{\mathrm{op}}$).
+\end{enumerate}
+
+\medskip
+\noindent\textbf{1. Red — MLTT (Fibrational \& Two-Level Core):}
 \begin{itemize}
-\item \text{Functional Spaces} ($\mathbf{\Pi}$)
-\item \text{Contextual Spaces} ($\mathbf{\Sigma}$)
+\item Two-level universe hierarchy: fibrant Kan universes $U_n$ embedded in strict pretype universes $V_n$ ($U_n \prec V_n$).
+\item Dependent products ($\Pi$-types, functional spaces) and dependent sums ($\Sigma$-types, contextual spaces).
+\item Strict equality ($\mathrm{Id}, \mathrm{ref}, \mathrm{idJ}$) living exclusively in pretypes $V_n$ with judgmental UIP, strictly separated from fibrant path equality.
 \end{itemize}
 
-\noindent \textbf{Identificational}:
+\noindent\textbf{2. Orange — Inductive (Polynomial \& Well-Founded Basis):}
 \begin{itemize}
-\item \text{Strict Equality} ($\mathbf{=}$)
-\item \text{Path Spaces} ($\mathbf{\equiv}$),
-      \text{Homotopy} ($\mathbf{\sim}$),
-      \text{Equivalence} ($\mathbf{\simeq}$),
-      \text{Isomorphism} ($\mathbf{\cong}$)
-\item \text{Bisimulation} ($\mathbf{\approx}$)
-\item \text{Gluing} ($\mathbf{Glue}$)
-\item \text{Quotient} ($\mathbf{Q}$)
+\item Finite types: empty ($\mathbf{0}$), unit ($\mathbf{1}$), booleans ($\mathbf{2}$) with dependent eliminators $\mathrm{ind}_0, \mathrm{ind}_1, \mathrm{ind}_2$.
+\item Well-founded trees ($W$-types, $\mathrm{sup}, \mathrm{ind}_W$) generating polynomial inductive data ($\mathrm{List}, \mathrm{Fin}, \mathrm{Vec}$) and coinductive $M$-streams.
+\item Strict canonical natural numbers ($\mathbb{N}, 0, \mathrm{S}, \mathrm{ind}_{\mathbb{N}}$) supporting direct computation of higher homotopy groups and spectra.
 \end{itemize}
 
-\noindent \textbf{Polynomial}:
+\noindent\textbf{3. Yellow — CCHM (Cohen--Coquand--Huber--M\"ortberg Cubical Structure):}
 \begin{itemize}
-\item \text{$\Pi$W-Pretopos}: \text{Induction} ($\mathbf{W}$), \text{Coinduction} ($\mathbf{M}$)
-\item \text{CIC}: \text{Induction} ($\mathbf{CIC}$), \text{Coinduction} ($\mathbf{CCoIC}$)
-\item \text{CW-Complexes}: \text{Induction} ($\mathbf{CW}$), \text{Coinduction} ($\mathbf{CM}$)
+\item De~Morgan spatial interval $\mathbb{I}$ ($0, 1, \wedge, \vee, 1 - (-)$) classified by the De~Morgan cube site $\square_{\mathrm{DM}}$, with face lattice $\mathbb{F}$.
+\item Path spaces ($\mathrm{PathP}$), partial elements ($\mathrm{Partial}$), and cubical subtypes ($\mathrm{Sub}, \mathrm{inc}, \mathrm{ouc}$).
+\item Uniform Kan operations in Huber's $(\mathrm{transp}, \mathrm{hcomp})$ basis and $\mathrm{Glue}$ types ($\mathrm{Glue}, \mathrm{glue}, \mathrm{unglue}$) yielding constructive univalence.
 \end{itemize}
 
-\noindent \textbf{Modal}:
+\noindent\textbf{4. Green — STT (Dedekind Directed Structure):}
 \begin{itemize}
-\item \text{Cohesive}: \text{Flat} ($\flat$), \text{Sharp} ($\sharp$), \text{Shape} ($\int$), \text{Crisp} ($\nabla$)
-\item \text{Differential}: \text{Reduction} ($\Re$), \text{Infinitesimal Shape} ($\Im$), \text{Infinitesimal Flat} ($\&$)
-\item \text{Graded}: \text{Fermi} ($\rightrightarrows$), \text{Bose} ($\rightsquigarrow$), \text{Rheonomy} ($\mathbf{Rh}$)
+\item Dedekind directed interval $\Delta^1$ ($0_d, 1_d, \wedge_d, \vee_d$, irreversible) classified by the directed site $\square_{\Delta} = \mathbf{FinDLat}_{0,1}^{\mathrm{op}}$.
+\item Directed dependent hom-types ($\mathrm{HomP}$, $\langle t\rangle$, $\mathbin{@@}$) and constructive directed glueing ($\mathrm{DGlue}, \mathrm{dglue}, \mathrm{dunglue}$).
+\item Segal and Rezk types, Yoneda embedding, directed univalence, and internal $\mathbf{Cat}_{\infty}$ enabling self-internalisation.
 \end{itemize}
 
-\noindent \textbf{Localizational}:
+\noindent\textbf{5. Blue — MTT (Flat \& Opposite Modalities with Context Locks):}
 \begin{itemize}
-\item \text{Stable Homotopy Theory} ($\mathbf{Sp}$)
-\item \text{Simplicial Homotopy Theory} ($\mathbb{\Delta}^n$)
-\item \text{Local Homotopy Theory} ($\mathbb{A}^1$)
-\item \text{Graded Homotopy Theory} ($\mathbb{Z}_2$)
+\item Site-induced modal adjoint triple $e_! \dashv \flat \dashv \sharp$ along $\square_{\Delta} \to \mathbf{1}$ ($\flat, \flat\text{-}\mathrm{unit}, \flat\text{-}\mathrm{counit}, \mathrm{ind}\text{-}\flat$).
+\item Strict opposite involution $\mathrm{op}\text{-}\mathrm{mod}$ ($\mathrm{op}\text{-}\mathrm{in}, \mathrm{op}\text{-}\mathrm{elim}$) induced by $0_d \leftrightarrow 1_d$ on $\square_{\Delta}$, together with twisted arrows $\mathrm{Tw}$.
+\item Modal dependent products $\Pi(x :_\mu A), B$ indexed by the strict mode theory $\mathfrak{M} = \{\mathrm{id}, \flat, \sharp, \mathrm{op}\}$ with multimodal context locks $\mathrm{lock}_\mu$.
 \end{itemize}
+
+\noindent\textbf{6. Indigo — HIT (Coequalisers \& Hub-and-Spoke Discs):}
+\begin{itemize}
+\item Homotopy coequalisers ($\mathrm{Coeq}, \iota_2, \mathrm{resp}, \mathrm{ind}\text{-}\mathrm{Coeq}$) presenting pushouts, suspensions, spheres $S^n$, and quotients.
+\item Hub-and-spoke discs ($\mathrm{Disc}, \mathrm{base}, \mathrm{hub}, \mathrm{spoke}, \mathrm{ind}\text{-}\mathrm{Disc}$) presenting $n$-truncations, Eilenberg--MacLane spaces $K(G,n)$, and localisations.
+\item Constructive Three-HIT basis ($\mathrm{Coeq}, \mathrm{Disc}, W$) equipped with fibrant $\mathrm{hcomp}$-clauses over every product site $\square_{\mathrm{DM}} \times \mathcal{C}$.
+\end{itemize}
+
+\noindent\textbf{7. Violet — Infinitesimal (de~Rham Infinitesimal Modality):}
+\begin{itemize}
+\item Weil-algebra site $\mathbf{Weil}^{\mathrm{op}}$ of formal duals of finite-dimensional real Weil algebras $W = \mathbb{R} \oplus \mathfrak{m}$.
+\item Infinitesimal-shape modality $\mathfrak{I} = r^*$ ($\mathfrak{I}, \mathfrak{I}\text{-}\mathrm{unit}, \mathfrak{I}\text{-}\mathrm{join}, \mathrm{ind}\text{-}\mathfrak{I}$) acting by $(\mathfrak{I}A)(I,J,W) = A(I,J,\mathbb{R})$.
+\item Tiny first-order infinitesimal disk $D = \mathrm{Spec}(\mathbb{R}[\varepsilon]/(\varepsilon^2))$, formal disc bundles, de~Rham stacks, and synthetic Cartan geometry.
+\end{itemize}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Band} & \textbf{Layer} & \textbf{Site / Structure} & \textbf{Core Primitives} \\
+\midrule
+1. Red & MLTT & $U_n \prec V_n$ & $\Pi, \Sigma, \mathrm{Id}, \mathrm{ref}, \mathrm{idJ}$ \\
+2. Orange & Inductive & Polynomial / $\Pi W$ & $\mathbf{0}, \mathbf{1}, \mathbf{2}, W, \mathrm{sup}, \mathbb{N}$ \\
+3. Yellow & CCHM & $\square_{\mathrm{DM}}$ & $\mathbb{I}, \mathrm{PathP}, \mathrm{Partial}, \mathrm{Sub}, \mathrm{transp}, \mathrm{hcomp}, \mathrm{Glue}$ \\
+4. Green & STT & $\square_{\Delta}$ & $\Delta^1, \mathrm{HomP}, \mathrm{DGlue}, \mathrm{Segal}, \mathrm{Rezk}, \mathbf{Cat}_\infty$ \\
+5. Blue & MTT & $\mathfrak{M}=\{\mathrm{id},\flat,\sharp,\mathrm{op}\}$ & $\flat, \mathrm{op}\text{-}\mathrm{mod}, \Pi_\mu, \mathrm{lock}_\mu$ \\
+6. Indigo & HIT & Three-HIT basis & $\mathrm{Coeq}, \iota_2, \mathrm{resp}, \mathrm{Disc}, \mathrm{hub}, \mathrm{spoke}$ \\
+7. Violet & Infinitesimal & $\mathbf{Weil}^{\mathrm{op}}$ & $\mathfrak{I}, \mathfrak{I}\text{-}\mathrm{unit}, \mathfrak{I}\text{-}\mathrm{join}, \mathrm{ind}\text{-}\mathfrak{I}$ \\
+\bottomrule
+\end{tabular}
+\caption{The seven-colored spectral decomposition of Anders Modal Simplicial HTS.}
+\end{table}
 
 \subsection{Conclusion}
-The Cosmic Cube provides a unifying language for relating different regions
-of categorical and homotopical logic. It highlights deep dualities (such as
-LCCC vs SMC), computational distinctions (classical vs quantum),
-and modalities (discrete, cohesive, stable) that structure modern
-type theories and their semantics.
+The Seven-Colored Spectrum aligns the concrete syntactic layers of Anders
+Modal Simplicial HTS with the three orthogonal site factors of the Cosmic Cube
+($\square_{\mathrm{DM}} \times \square_{\Delta} \times \mathbf{Weil}^{\mathrm{op}}$).
+Externally, the single presheaf $1$-topos $\mathcal{E}_{\mathrm{inf}} \simeq \mathcal{X}_{\mathrm{inf}}$
+certifies soundness, SGA~4 Artin-gluing canonicity, open-term
+$\beta\eta$-normalisation, and decidable conversion across all seven bands.
+Internally, Nguyen--Uemura $\infty$-type theories and Uemura's
+normalisation-based coherence theorem allow the full seven-colored signature
+to interpret itself purely univalently in every synthetic $(\infty,1)$-topos
+without Quillen model categories.
 
 \begin{thebibliography}{9}
-\bibitem{baes} John C. Baez, \emph{What n-Categories Should Be Like}, , 2002.
+\bibitem{Baez02} John C. Baez, \emph{What $n$-Categories Should Be Like}, 2002.
+\bibitem{CCHM} C.~Cohen, T.~Coquand, S.~Huber, A.~M\"ortberg, \emph{Cubical Type Theory: a constructive interpretation of the univalence axiom}, TYPES 2015, LIPIcs 69, 2018.
+\bibitem{CHM18} T.~Coquand, S.~Huber, A.~M\"ortberg, \emph{On Higher Inductive Types in Cubical Type Theory}, LICS 2018.
+\bibitem{GKNB20} D.~Gratzer, G.~A.~Kavvos, A.~Nuyts, L.~Birkedal, \emph{Multimodal Dependent Type Theory}, LICS 2020.
+\bibitem{GWB24} D.~Gratzer, J.~Weinberger, U.~Buchholtz, \emph{Directed Univalence in Simplicial Homotopy Type Theory}, arXiv:2407.09146, 2024.
+\bibitem{BGW26} D.~Gratzer, J.~Weinberger, U.~Buchholtz, \emph{The $\infty$-Category of $\infty$-Categories in Simplicial Type Theory}, LICS 2026, arXiv:2602.02218.
+\bibitem{Wel17} F.~Wellen, \emph{Formalizing Cartan Geometry in Modal Homotopy Type Theory}, PhD thesis, KIT, 2017.
+\bibitem{NU25} H.~K.~Nguyen, T.~Uemura, \emph{$\infty$-Type Theories}, Higher Structures 9(1):179--226, 2025, arXiv:2205.00798.
+\bibitem{Uem22} T.~Uemura, \emph{Normalization and Coherence for $\infty$-Type Theories}, arXiv:2212.11764, 2022.
 \end{thebibliography}
 
-
 \end{document}
-
